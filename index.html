@@ -3,135 +3,211 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apna Emotional AI</title>
+  <title>Apna AI Companion</title>
   <style>
-    * { box-sizing: border-box; font-family: sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
     body {
       margin: 0;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px;
-      color: #fff;
+      gap: 14px;
+      padding: 16px;
+      color: #ffffff;
       background: #1f4e5f;
       transition: background 0.5s ease;
     }
+
+    .top-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 14px;
-      opacity: 0.9;
+      font-weight: 600;
     }
-    .key-box input {
+
+    .status-badge {
+      background: rgba(0, 0, 0, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .key-input {
       width: 100%;
-      padding: 10px;
-      border-radius: 8px;
+      padding: 11px 12px;
+      border-radius: 10px;
       border: none;
-      margin-top: 8px;
       font-size: 14px;
+      background: #ffffff;
+      color: #111827;
     }
+
     .chat-box {
-      background: rgba(0, 0, 0, 0.25);
-      border-radius: 14px;
+      flex: 1;
+      min-height: 170px;
+      max-height: 45dvh;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 16px;
       padding: 18px;
-      min-height: 180px;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      align-items: center;
       text-align: center;
+      backdrop-filter: blur(4px);
     }
+
     .mood-tag {
-      font-size: 13px;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-      opacity: 0.85;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
     }
+
     .reply-text {
-      font-size: 20px;
-      line-height: 1.45;
+      font-size: 19px;
+      line-height: 1.5;
+      font-weight: 500;
+      word-break: break-word;
     }
+
     .controls {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .row {
+
+    #micBtn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      background: #ff5a5f;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    #micBtn:active {
+      transform: scale(0.99);
+    }
+
+    .input-row {
       display: flex;
       gap: 8px;
+      width: 100%;
     }
-    input#textInput {
+
+    #textInput {
       flex: 1;
+      min-width: 0;
       padding: 12px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: none;
       font-size: 15px;
+      background: #ffffff;
+      color: #111827;
     }
-    button {
+
+    #sendBtn {
       padding: 12px 16px;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    #micBtn {
-      background: #ff5a5f;
-      color: #fff;
-      padding: 15px;
-      border-radius: 50px;
-      font-size: 16px;
-    }
-    #sendBtn {
+      font-weight: 700;
       background: #ffffff;
       color: #1f4e5f;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .helper-note {
+      font-size: 11px;
+      text-align: center;
+      opacity: 0.8;
     }
   </style>
 </head>
 <body>
-  <div>
+  <div class="top-section">
     <div class="top-bar">
       <span>Apna AI Companion</span>
-      <span id="statusText">Ready</span>
+      <span class="status-badge" id="statusText">Ready</span>
     </div>
-    <div class="key-box">
-      <input id="apiKeyInput" type="password" placeholder="Yahan apni Gemini API Key dalein" />
-    </div>
+    <input
+      id="apiKeyInput"
+      class="key-input"
+      type="password"
+      placeholder="Yahan apni API Key dalein (AQ... ya AIza...)"
+      autocomplete="off"
+    />
   </div>
 
   <div class="chat-box">
     <div class="mood-tag" id="moodLabel">MOOD: CALM</div>
-    <div class="reply-text" id="replyBox">Bolo, main sun raha hoon... Aaj kaisa mehsoos kar rahe ho?</div>
+    <div class="reply-text" id="replyBox">
+      Bolo, main sun raha hoon... Aaj kaisa mehsoos kar rahe ho?
+    </div>
   </div>
 
   <div class="controls">
-    <button id="micBtn" onclick="startVoice()">🎤 Bol kar baat karein</button>
-    <div class="row">
-      <input id="textInput" type="text" placeholder="Ya yahan likh kar bhejein..." />
-      <button id="sendBtn" onclick="sendText()">Bhejo</button>
+    <button id="micBtn" type="button" onclick="startVoice()">
+      🎤 Bol kar baat karein
+    </button>
+
+    <div class="input-row">
+      <input
+        id="textInput"
+        type="text"
+        placeholder="Ya yahan likh kar bhejein..."
+        onkeydown="if(event.key==='Enter') sendText()"
+      />
+      <button id="sendBtn" type="button" onclick="sendText()">Bhejo</button>
+    </div>
+
+    <div class="helper-note">
+      Test ke liye key paste karein • Browser mein key save nahi hogi
     </div>
   </div>
 
   <script>
-    let memory = [];
+    const memory = [];
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
+    const moodColors = {
+      HAPPY: "#d97706",
+      CARING: "#db2777",
+      SAD: "#3730a3",
+      EXCITED: "#ea580c",
+      CALM: "#1f4e5f"
+    };
+
     function setMoodUI(mood) {
-      const label = document.getElementById("moodLabel");
-      label.innerText = "MOOD: " + mood;
-      const colors = {
-        HAPPY: "#d97706",
-        CARING: "#db2777",
-        SAD: "#3730a3",
-        EXCITED: "#ea580c",
-        CALM: "#1f4e5f"
-      };
-      document.body.style.background = colors[mood] || "#1f4e5f";
+      const cleanMood = moodColors[mood] ? mood : "CALM";
+      document.getElementById("moodLabel").innerText = "MOOD: " + cleanMood;
+      document.body.style.background = moodColors[cleanMood];
     }
 
     function speakText(text) {
-      if ("speechSynthesis" in window) {
+      if ("speechSynthesis" in window && text) {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = "hi-IN";
@@ -145,9 +221,17 @@
         alert("Is browser mein voice input support nahi hai. Niche likh kar bhejein.");
         return;
       }
+
       const rec = new SpeechRecognition();
       rec.lang = "hi-IN";
-      document.getElementById("statusText").innerText = "Sun raha hoon...";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      const statusText = document.getElementById("statusText");
+      const micBtn = document.getElementById("micBtn");
+
+      statusText.innerText = "Sun raha hoon...";
+      micBtn.innerText = "⏹️ Bolte rahiye...";
 
       rec.onresult = (event) => {
         const spokenText = event.results[0][0].transcript;
@@ -155,22 +239,59 @@
         askGemini(spokenText);
       };
 
-      rec.onerror = () => {
-        document.getElementById("statusText").innerText = "Aawaz saaf nahi aayi";
+      rec.onerror = (event) => {
+        statusText.innerText = "Voice Error";
+        document.getElementById("replyBox").innerText =
+          "Aawaz nahi pakad paya (" + event.error + "). Mic permission check karein ya likh kar bhejein.";
       };
 
       rec.onend = () => {
-        document.getElementById("statusText").innerText = "Ready";
+        micBtn.innerText = "🎤 Bol kar baat karein";
+        if (statusText.innerText === "Sun raha hoon...") {
+          statusText.innerText = "Ready";
+        }
       };
 
-      rec.start();
+      try {
+        rec.start();
+      } catch (e) {
+        micBtn.innerText = "🎤 Bol kar baat karein";
+        statusText.innerText = "Ready";
+      }
     }
 
     function sendText() {
-      const val = document.getElementById("textInput").value.trim();
+      const inputEl = document.getElementById("textInput");
+      const val = inputEl.value.trim();
       if (!val) return;
       askGemini(val);
-      document.getElementById("textInput").value = "";
+      inputEl.value = "";
+    }
+
+    async function callGeminiEndpoint(modelName, apiKey, prompt) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`;
+      const isAuthToken = apiKey.startsWith("AQ.");
+
+      const url = isAuthToken
+        ? endpoint
+        : `${endpoint}?key=${encodeURIComponent(apiKey)}`;
+
+      const headers = { "Content-Type": "application/json" };
+      if (isAuthToken) {
+        headers["Authorization"] = `Bearer ${apiKey}`;
+        headers["x-goog-api-key"] = apiKey;
+      }
+
+      const res = await fetch(url, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }]
+        })
+      });
+
+      const data = await res.json();
+      return { ok: res.ok, status: res.status, data };
     }
 
     async function askGemini(userMessage) {
@@ -179,11 +300,11 @@
       const statusText = document.getElementById("statusText");
 
       if (!apiKey) {
-        replyBox.innerText = "Pehle upar Gemini API Key dalein.";
+        replyBox.innerText = "Pehle upar apni API Key dalein.";
         return;
       }
 
-      statusText.innerText = "Mehsoos kar raha hoon...";
+      statusText.innerText = "Soch raha hoon...";
       replyBox.innerText = "Thoda ruko, main samajh raha hoon...";
 
       const prompt = `
@@ -191,30 +312,28 @@ Tum ek behad caring, apnapan bhara aur samajhdar AI dost ho.
 User ko apna samajh kar Hindi/Hinglish mein natural aur dil se baat karo.
 User ki baat aur uske piche chhupi feeling (khushi, udaasi, thakan, gussa) ko samjho.
 Jawab ki shuruat mein sirf inme se ek tag lagao: [HAPPY], [CARING], [SAD], [EXCITED], ya [CALM].
-Uske baad chhota aur emotional jawab likho.
+Uske baad chhota, pyaara aur insano jaisa jawab likho.
 
 Purani baatein: ${memory.slice(-6).join(" | ") || "Koi nahi"}
 User bola: "${userMessage}"
 `;
 
       try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }]
-            })
-          }
-        );
+        let result = await callGeminiEndpoint("gemini-2.5-flash", apiKey, prompt);
 
-        const data = await res.json();
-        let rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        if (!result.ok && result.status === 404) {
+          result = await callGeminiEndpoint("gemini-2.0-flash", apiKey, prompt);
+        }
 
+        if (!result.ok) {
+          const errMsg = result.data?.error?.message || `HTTP ${result.status}`;
+          replyBox.innerText = `API Error: ${errMsg}`;
+          return;
+        }
+
+        let rawText = result.data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
         if (!rawText) {
-          replyBox.innerText = "Jawab nahi mil paya, API key check karein.";
-          statusText.innerText = "Ready";
+          replyBox.innerText = "Jawab khali aaya, dubara koshish karein.";
           return;
         }
 
@@ -230,7 +349,7 @@ User bola: "${userMessage}"
         memory.push(`User: ${userMessage} -> AI: ${rawText}`);
         speakText(rawText);
       } catch (err) {
-        replyBox.innerText = "Network ya API mein dikkat aayi.";
+        replyBox.innerText = `Error: ${err.message}`;
       } finally {
         statusText.innerText = "Ready";
       }
